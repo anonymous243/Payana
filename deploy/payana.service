@@ -1,0 +1,19 @@
+[Unit]
+Description=Payana Next.js Web Application
+After=network.target
+
+[Service]
+Type=simple
+User=amar
+WorkingDirectory=/var/www/payana
+Environment=NODE_ENV=production
+EnvironmentFile=/var/www/payana/.env.local
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=payana-app
+
+[Install]
+WantedBy=multi-user.target

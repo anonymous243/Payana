@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), var(--font-kannada), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), var(--font-kannada), var(--font-devanagari), ui-serif, Georgia, serif;
+}
+
+/*
+ * Payana design tokens: the only colours the UI should use.
+ * brand = emerald, canvas/sand = warm backgrounds, line = borders, accent = terracotta gold.
+ * Use them as bg-brand, text-muted, border-line, bg-accent/10 ... never new hex values.
+ */
+@theme {
+  --color-brand: #0c2b24;
+  --color-brand-hover: #164338;
+  --color-ink: #2f3d39;
+  --color-muted: #576a65;
+  --color-subtle: #71827d;
+  --color-line: #e8e2d5;
+  --color-line-strong: #d8d1c2;
+  --color-sand: #f8f6f0;
+  --color-sand-deep: #f4ede1;
+  --color-canvas: #fcfbf7;
+  --color-accent: #c5832b;
+  --color-accent-ink: #b45309;
+  --color-accent-soft: #d4a359;
+  --color-accent-wash: #fef3c7;
+  --color-success: #15803d;
+  --color-success-wash: #ecfdf5;
+  --color-danger: #b91c1c;
+  --color-danger-wash: #fef2f2;
+
+  /* smallest text size used anywhere (labels, captions) */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+@layer base {
+  :root {
+    --primary: #0c2b24;
+    --primary-hover: #144237;
+    --primary-light: #eaf1ee;
+    --accent-gold: #c5832b;
+    --accent-amber: #e59f42;
+    --accent-sand: #f7f4ed;
+    --bg-warm: #fcfbf7;
+    --border-warm: #e8e2d5;
+    --text-primary: #121e1a;
+    --text-muted: #61726c;
+  }
+
+  body {
+    background-color: var(--bg-warm);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html[lang="kn"] body,
+  html[lang="hi"] body {
+    line-height: 1.65;
+  }
+}
+
+/*
+ * One button and one card style for the whole site.
+ *   <button className="btn btn-primary btn-md">  primary action (one per screen)
+ *   <Link className="btn btn-secondary btn-sm">   everything else
+ *   sizes: btn-sm (compact), btn-md (default), btn-lg (full-width page actions)
+ *   <div className="card">                        white panel, 16px corners, hairline border
+ * Layout utilities (w-full, flex, mt-4 ...) can be added next to these and win.
+ */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-hover;
+  }
+  .btn-secondary {
+    @apply bg-white text-brand border border-line-strong hover:bg-sand;
+  }
+  .btn-danger {
+    @apply bg-white text-danger border border-danger/40 hover:bg-danger-wash;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+  .btn-md {
+    @apply px-5 py-2.5 text-sm;
+  }
+  .btn-lg {
+    @apply px-6 py-3.5 text-sm;
+  }
+  .card {
+    @apply bg-white border border-line rounded-2xl shadow-xs;
+  }
+}
+
+/* Custom smooth glassmorphism effects */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 20px 40px -15px rgba(12, 43, 36, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
+}
+
+.glass-panel-dark {
+  background: rgba(12, 43, 36, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hide browser page scrollbar while preserving scrolling */
+html,
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar for horizontal categories */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom luxury slim scrollbar for admin command center sidebar */
+.admin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 71, 60, 0.6) transparent;
+  overscroll-behavior: contain;
+}
+.admin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.admin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(21, 71, 60, 0.6);
+  border-radius: 9999px;
+}
+.admin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 163, 89, 0.6);
+}
+
+/* Light canvas scrollbar for main dashboard workspace */
+.admin-content-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(12, 43, 36, 0.25) transparent;
+  overscroll-behavior: contain;
+}
+.admin-content-scrollbar::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.admin-content-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-content-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(12, 43, 36, 0.22);
+  border-radius: 9999px;
+}
+.admin-content-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(12, 43, 36, 0.45);
+}
